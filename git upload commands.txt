@@ -1,0 +1,15 @@
+# Initialize the folder as a Git repo
+git init
+
+# Add all your files (including the new .gitignore)
+git add .
+
+# Commit your work
+git commit -m "Complete: Airflow ETL with Docker and Postgres"
+
+# Link to your GitHub (Replace with your actual repo URL)
+git remote add origin https://github.com/your-username/airflow-orders-etl.git
+
+# Push the code to the main branch
+git branch -M main
+git push -u origin main
