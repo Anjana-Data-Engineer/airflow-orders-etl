@@ -15,3 +15,7 @@ docker logs airflow-webserver-1
 
 # 6. Check Data in Postgres (Final verification)
 docker exec -it airflow-postgres-1 psql -U airflow -d airflow -c "SELECT * FROM orders LIMIT 5;"
+
+# 7. Use the following command to enter the PostgreSQL "Query Workspace" and verify
+docker exec -it airflow-postgres-1 psql -U airflow -d airflow
+SELECT count(*) FROM orders
