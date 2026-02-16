@@ -1,21 +1,24 @@
-# 1. Initialize the Database
+#1. Go to the file path where dags and python files are there 
+cd C:\Users\$username$\airflow
+
+# 2. Initialize the Database
 docker-compose run --rm webserver airflow db init
 
-# 2. Create the Admin User
+# 3. Create the Admin User
 docker-compose run --rm webserver airflow users create --username admin --firstname giree --lastname user --role Admin --email admin@example.com --password admin
 
-# 3. Start the Containers
+# 4. Start the Containers
 docker-compose up -d
 
-# 4. Verify Containers are Running
+# 5. Verify Containers are Running
 docker ps
 
-# 5. Check logs if things fail
+# 6. Check logs if things fail
 docker logs airflow-webserver-1
 
-# 6. Check Data in Postgres (Final verification)
+# 7. Check Data in Postgres (Final verification)
 docker exec -it airflow-postgres-1 psql -U airflow -d airflow -c "SELECT * FROM orders LIMIT 5;"
 
-# 7. Use the following command to enter the PostgreSQL "Query Workspace" and verify
+# 8. Use the following command to enter the PostgreSQL "Query Workspace" and verify
 docker exec -it airflow-postgres-1 psql -U airflow -d airflow
 SELECT count(*) FROM orders
